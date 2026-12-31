@@ -1,10 +1,21 @@
-const canvas = document.getElementById("theCanvas");
-const ctx = canvas.getContext("2d");
-const width = canvas.width;
-const height = canvas.height;
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
 
-ctx.beginPath();
-ctx.arc(width / 2, height / 2, 50, 0, 2 * Math.PI);
-ctx.fillStyle = "red";
-ctx.fill();
-ctx.stroke();
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    // Redraw content after resize
+    ctx.fillStyle = '#2196F3';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    ctx.fillStyle = 'white';
+    ctx.font = '24px Arial';
+    ctx.fillText('Resized: ' + canvas.width + 'x' + canvas.height, 20, 40);
+}
+
+// Initial setup
+resizeCanvas();
+
+// Listen for window resize events
+window.addEventListener('resize', resizeCanvas);
